@@ -1,0 +1,202 @@
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="initial-scale=1">
+<title>工程质量检测控制与管理系统</title>
+
+<script src="/TCMSV3/a4j/g/3_3_3.Final/org/ajax4jsf/framework.pack.js.seam" type="text/javascript"></script><script src="/TCMSV3/a4j/g/3_3_3.Final/org/richfaces/ui.pack.js.seam" type="text/javascript"></script><link class="component" href="/TCMSV3/a4j/s/3_3_3.Finalorg/richfaces/renderkit/html/css/basic_classes.xcss/DATB/eAFbYvcky1nhhDIAEWMDfw__.seam;jsessionid=B6737ED4944618BC1A012884B2290347" rel="stylesheet" type="text/css"><link class="component" href="/TCMSV3/a4j/s/3_3_3.Finalorg/richfaces/renderkit/html/css/extended_classes.xcss/DATB/eAFbYvcky1nhhDIAEWMDfw__.seam;jsessionid=B6737ED4944618BC1A012884B2290347" media="rich-extended-skinning" rel="stylesheet" type="text/css"><link class="component" href="/TCMSV3/a4j/s/3_3_3.Final/org/richfaces/skin.xcss/DATB/eAFbYvcky1nhhDIAEWMDfw__.seam;jsessionid=B6737ED4944618BC1A012884B2290347" rel="stylesheet" type="text/css"><link class="component" href="/TCMSV3/a4j/s/3_3_3.FinalMETA-INF/skins/darkX.xcss/DATB/eAFbYvcky1nhhDIAEWMDfw__.seam;jsessionid=B6737ED4944618BC1A012884B2290347" rel="stylesheet" type="text/css"><link class="component" href="/TCMSV3/a4j/s/3_3_3.FinalMETA-INF/skins/darkXExt.xcss/DATB/eAFbYvcky1nhhDIAEWMDfw__.seam;jsessionid=B6737ED4944618BC1A012884B2290347" media="rich-extended-skinning" rel="stylesheet" type="text/css"><script type="text/javascript">window.RICH_FACES_EXTENDED_SKINNING_ON=true;</script><link rel="stylesheet" type="text/css" href="./bootstrap.css">
+
+<style>
+.nav-tabs {
+	border-color: #c5d0dc;
+	margin-bottom: 0;
+	margin-left: 0;
+	position: relative;
+	top: 1px;
+}
+
+.nav-tabs>li:first-child>a {
+	margin-left: 0;
+}
+
+.nav-tabs>li>a,.nav-tabs>li>a:focus {
+	border-radius: 0 !important;
+	background-color: #f9f9f9;
+	color: #999;
+	margin-right: -1px;
+	line-height: 16px;
+	position: relative;
+	z-index: 11;
+	border-color: #c5d0dc;
+}
+
+.nav-tabs>li>a {
+	padding: 8px 12px;
+}
+
+.nav-tabs>li>a {
+	margin-right: 2px;
+	line-height: 1.428571429;
+	border: 1px solid transparent;
+	border-radius: 4px 4px 0 0;
+}
+
+.nav-tabs>li.active>a,.nav-tabs>li.active>a:hover,.nav-tabs>li.active>a:focus
+	{
+	color: #576373;
+	border-color: #c5d0dc;
+	border-top: 2px solid #4c8fbd;
+	border-bottom-color: transparent;
+	background-color: #FFF;
+	z-index: 12;
+	line-height: 16px;
+	margin-top: -1px;
+	box-shadow: 0 -2px 3px 0 rgba(0, 0, 0, 0.15);
+}
+
+.tab-content {
+	border: 1px solid #c5d0dc;
+	padding: 16px 12px;
+	position: relative;
+	z-index: 11;
+}
+
+.nav-tabs>li.active>a,.nav-tabs>li.active>a:hover,.nav-tabs>li.active>a:focus
+	{
+	color: #576373;
+	border-color: #c5d0dc;
+	border-top: 2px solid #4c8fbd;
+	border-bottom-color: transparent;
+	background-color: #FFF;
+	z-index: 12;
+	line-height: 16px;
+	margin-top: -1px;
+	box-shadow: 0 -2px 3px 0 rgba(0, 0, 0, 0.15);
+}
+
+.nav-tabs>li>a,.nav-tabs>li>a:focus {
+	border-radius: 0 !important;
+	background-color: #f9f9f9;
+	color: #999;
+	margin-right: -1px;
+	line-height: 16px;
+	position: relative;
+	z-index: 11;
+	border-color: #c5d0dc;
+}
+
+ace.min.css: 1 .nav-tabs>li>a {
+	padding: 8px 12px;
+}
+
+.alert span {
+	font-size: 18px;
+	font-weight: bolder;
+	padding: 10px;
+}
+
+.alert {
+	text-align: center;
+}
+/* 图片预览容器：固定高度 + 垂直滚动 */
+.img-preview-container {
+    width: 100%;
+    height: 600px;              /* 固定高度，根据需要调整 */
+    overflow-y: auto;           /* 内容超出时显示垂直滚动条 */
+    overflow-x: hidden;         /* 隐藏水平滚动条 */
+    border: 1px solid #ddd;     /* 可选：边框样式 */
+    background-color: #f5f5f5;  /* 可选：背景色，便于看清区域 */
+}
+
+/* 图片自适应宽度，高度按比例 */
+.img-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+</style>
+<style>
+#hideqy{display: none;}
+#hide{display: none;}
+#show{display: none;}
+</style>
+<link rel="stylesheet" href="http://www.sskj-nai.com:8180/TCMSV3/js/theme/default/layer.css?v=3.1.1" id="layuicss-layer"><link id="layuicss-laydate" rel="stylesheet" href="http://www.sskj-nai.com:8180/TCMSV3/js/css/modules/laydate/default/laydate.css?v=5.0.9" media="all"><link id="layuicss-skincodecss" rel="stylesheet" href="http://www.sskj-nai.com:8180/TCMSV3/js/css/modules/code.css" media="all"></head>
+<body>
+		<div class="panel panel-default">
+			<div class="panel-heading">
+				<div class="row">
+					<div class="col-xs-6" style="text-align: center;">
+						<span style="margin: 0px auto;">报告查询</span>
+					</div>
+					<div class="col-xs-3">
+						<div class="glyphicon glyphicon-th" style="float: right;"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-12" id="hide" style="display: block;">
+			<div class="tabbable">
+				<ul class="nav nav-tabs" id="tags">
+					<li class="active">
+						<a data-toggle="tab" href="#home" data-toggle="tab"> 
+							<i class="green glyphicon glyphicon-list-alt bigger-110"></i> 检验信息
+						</a>
+					</li>
+					<li>
+						<a data-toggle="tab" href="#profile" data-toggle="tab"> 
+							<i class="green glyphicon glyphicon-qrcode bigger-110"></i> 查看报告
+						</a>
+					</li>
+						<li id="hideqy">
+						<a data-toggle="tab" href="#jzqy"> 
+							<i class="green glyphicon glyphicon-qrcode bigger-110"></i> 见证取样过程
+						</a>
+					</li>
+				</ul>
+				<div class="tab-content">
+					<div id="home" class="tab-pane active">
+						<div class="alert alert-success" role="alert">
+							<span>工程质量检测控制与管理系统</span>
+						</div>
+						<p> <strong>检测单位：</strong>黑龙江嘉诚工程质量检测有限公司 </p>
+						<p> <strong>委托编号：</strong>- </p>
+						<p> <strong>检验编号：</strong>2025-JWS-00032P </p>
+						<p> <strong>登记日期：</strong>2025-09-27 </p>
+						<p> <strong>委托单位：</strong>塔河县瑞祥房地产开发有限公司 </p>
+						<p> <strong>工程项目：</strong>大兴安岭地区呼中区呼中镇小区车库建设项目 </p>
+						<p> <strong>种类名称：</strong>主体结构 钢筋砼构件-钢筋保护层 </p>
+						<p> <strong>使用部位：</strong>闷顶层梁A轴/5-6轴、A-B轴/1-2轴闷顶层板 </p>
+						<p> <strong>检测项目：</strong>钢筋保护层厚度 </p>
+						<p> <strong>结论描述：</strong>合格 </p>
+					</div>
+					<div id="profile" class="tab-pane">
+					
+						<div class="img-preview-container">
+        <img src="./20261204_1.png" alt="文件预览" class="img-preview">
+    </div>
+						<p></p>
+					</div>
+				</div>
+			</div>
+		</div>
+				<div class="col-sm-12" id="show">
+			<div class="alert alert-danger">未查询到实时曲线数据，无法查看报告信息！</div>
+		</div>
+	<div></div>
+	<script type="text/javascript">
+ window.onload = function(){
+if(true){
+ document.getElementById("hide").style.display = "block";
+}else{
+document.getElementById("show").style.display = "block";
+}
+if(false){
+	 document.getElementById("hideqy").style.display = "block";
+	}
+ }
+</script>
+	<script src="./jquery.1.12.4.js"></script>
+	<script src="./bootstrap.js"></script>
+
+</body></html>
