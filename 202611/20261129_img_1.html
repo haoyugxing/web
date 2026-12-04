@@ -1,37 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-	<title></title>
-	<style>
-		/* 设置body和html的高度为100%，这样它们就可以占据整个视口 */
-		html, body {
-		    /* height: 100%; */
-		    margin: 0; /* 移除默认的margin */
-		    padding: 0; /* 移除默认的padding */
-		}
-		 
-		/* 设置图片容器的高度和宽度为100%，使其覆盖整个屏幕 */
-		.fullscreen-image {
-		    width: 100%; /* 宽度为100% */
-		    height: 100%; /* 高度为100% */
-		    overflow: hidden; /* 隐藏溢出的部分 */
-		}
-		 
-		/* 设置img标签的宽度和高度也为100%，确保图片填满容器 */
-		.fullscreen-image img {
-		    width: 100%; /* 宽度为100% */
-		    /* height: 100%; /* 高度为100% */ */
-		    /* object-fit: cover; /* 保持图片的宽高比，并覆盖整个容器 */ */
-		}
-	</style>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Full Screen Image</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无法打开</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+body{
+  min-height:100vh;
+  background:#f7f8fa;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.card{
+  background:#ffffff;
+  border-radius:18px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  text-align:center;
+  padding:48px 36px;
+  max-width:400px;
+  width:100%;
+}
+.icon{
+  font-size:56px;
+  color:#9ca3af;
+  margin-bottom:24px;
+}
+h1{
+  font-size:22px;
+  color:#1f2937;
+  font-weight:600;
+  margin-bottom:12px;
+}
+p{
+  color:#6b7280;
+  line-height:1.7;
+  font-size:15px;
+}
+</style>
 </head>
 <body>
-    <div class="fullscreen-image">
-        <img src="./202611291340.png" alt="Full Screen Image">
-    </div>
+<div class="card">
+  <div class="icon">📄</div>
+  <h1>文件无法打开</h1>
+  <p>该链接已失效，文件不存在或已被移除</p>
+</div>
 </body>
 </html>
