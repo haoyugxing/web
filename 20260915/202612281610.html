@@ -1,0 +1,354 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no, email=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>事务所报告查询</title>
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary-blue: #0e0e0e;
+            --light-gray: #f5f5f5;
+            --border-gray: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            height: 100%;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: #333;
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 100vh;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* 报告卡片 */
+        .report-card {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin: 20px auto;
+            padding: 2%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #333;
+        }
+
+        /* 信息布局 */
+        .info-container {
+            display: flex;
+            margin-bottom: 15px;
+            transform: scale(0.8);  /* 缩小到80% */
+            transform-origin: top left; /* 从左上角开始缩放 */
+        }
+
+        .info-column {
+            flex: 1;
+            padding-right: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+
+        .info-label {
+            width: 100px;
+            min-width: 100px;
+            font-weight: bold;
+            color: #333;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #555;
+            text-align: left;
+            word-break: break-all;
+            font-size: 14px;
+        }
+
+        /* 注册会计师签名 */
+        .cpa-signature {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        /* 二维码区域 */
+        .qr-section {
+            position: absolute;
+            top: 20%;
+            right: 30px;
+            text-align: center;
+            transform: scale(0.8);  /* 缩小到80% */
+            transform-origin: top left; /* 从左上角开始缩放 */
+        }
+
+        .qr-tip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #818181;
+            margin-top: 10px;
+            white-space: nowrap;
+            width: 100%;
+        }
+
+        .qr-tip .info-label-1 {
+            margin-right: 2px;
+            font-size: 12px;
+        }
+        .qr-tip .info-value-1 {
+            font-size: 12px;
+        }
+
+        .foot {
+            text-align: center;
+            padding: 20px 0;
+            color: #4f5555;
+            font-size: 14px;
+        }
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            /*background: #fff;*/
+            padding: 10px;
+            /*box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);*/
+        }
+        .site-footer {
+            /*background-color: #f8f9fa;*/
+            padding: 20px 0;
+            text-align: center;
+            font-size: 14px;
+            color: #6c757d;
+            /*border-top: 1px solid #e9ecef;*/
+        }
+
+        .beian-info {
+            margin-top: 10px;
+            font-size: 8px;
+        }
+
+        .beian-info a {
+            color: #6c757d;
+            text-decoration: none;
+        }
+
+        .beian-info a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .report-card {
+                width: 98%;
+                margin: 5px auto;
+                padding: 15px;
+            }
+            
+            .card-title {
+                font-size: 16px;
+                margin-bottom: 15px;
+            }
+            
+            .info-label {
+                width: 90px;
+                min-width: 90px;
+                font-size: 12px;
+            }
+            
+            .info-value {
+                font-size: 13px;
+            }
+            
+            .cpa-signature {
+                font-size: 13px;
+            }
+            
+            .qr-section {
+                top: 15%;
+                right: 20px;
+            }
+            
+            .foot {
+                font-size: 12px;
+                padding: 15px 0;
+            }
+        }
+        
+        /* iOS Safari 特定修复 */
+        @supports (-webkit-overflow-scrolling: touch) {
+            body {
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .report-card {
+                -webkit-transform: translateZ(0);
+                transform: translateZ(0);
+            }
+        }
+    </style>
+    <script>
+        // iOS微信渲染修复
+        (function() {
+            var isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+            var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            
+            if (isWeChat && isIOS) {
+                // 确保viewport正确设置
+                var viewport = document.querySelector('meta[name="viewport"]');
+                if (viewport) {
+                    viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
+                }
+                
+                // DOM加载完成后强制显示内容
+                document.addEventListener('DOMContentLoaded', function() {
+                    setTimeout(function() {
+                        // 强制重绘解决白屏问题
+                        document.body.style.display = 'none';
+                        document.body.offsetHeight;
+                        document.body.style.display = 'block';
+                        
+                        // 确保关键元素可见
+                        var elements = document.querySelectorAll('.report-card, .qr-section, .foot');
+                        elements.forEach(function(el) {
+                            if (el) {
+                                el.style.visibility = 'visible';
+                                el.style.opacity = '1';
+                                el.style.minHeight = '1px';
+                            }
+                        });
+                        
+                        // 特别处理报告卡片
+                        var reportCard = document.querySelector('.report-card');
+                        if (reportCard) {
+                            reportCard.style.backgroundColor = 'white';
+                            reportCard.style.minHeight = '300px';
+                        }
+                    }, 100);
+                });
+                
+                // 页面加载完成后再次确保显示
+                window.addEventListener('load', function() {
+                    setTimeout(function() {
+                        var allContent = document.querySelectorAll('.report-card, .info-container, .qr-section, .foot');
+                        allContent.forEach(function(el) {
+                            if (el) {
+                                el.style.display = el.style.display || 'block';
+                                el.style.visibility = 'visible';
+                                el.style.opacity = '1';
+                            }
+                        });
+                        
+                        // 调整页面高度
+                        document.body.style.minHeight = Math.max(document.body.scrollHeight, window.innerHeight) + 'px';
+                    }, 200);
+                });
+                
+                // 监听页面可见性变化
+                document.addEventListener('visibilitychange', function() {
+                    if (!document.hidden) {
+                        setTimeout(function() {
+                            var elements = document.querySelectorAll('.report-card, .qr-section, .foot');
+                            elements.forEach(function(el) {
+                                if (el) {
+                                    el.style.visibility = 'visible';
+                                    el.style.opacity = '1';
+                                }
+                            });
+                        }, 50);
+                    }
+                });
+            }
+        })();
+    </script>
+</head>
+<body>
+<header>
+    <img style="width: 100%" src="./555.png" alt="事务所报告头部" onerror="this.style.display='none';" loading="eager">
+</header>
+<!-- 内容区域 -->
+<div class="report-card">
+    <div class="card-title">会计师事务所报告结果页</div>
+
+    <!-- 报告信息 - 两列布局 -->
+    <div class="info-container">
+        <!-- 左列 -->
+        <div class="info-column">
+            <div class="info-row">
+                <div class="info-label">委托单位：</div>
+                <div class="info-value">北京正得会计师事务所（普通合伙）</div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">被审单位：</div>
+                <div class="info-value">北京天丰建筑工程有限公司</div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">报告文号：</div>
+                <div class="info-value">ZD-S6428</div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">防伪编号：</div>
+                <div class="info-value">ZD-S6428</div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">报告日期：</div>
+                <div class="info-value">2026-03-11</div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">签字注册会计师：</div>
+                <div class="info-value">
+                    <div class="cpa-signature">雷桂芳450100050748</div>
+                    <div class="cpa-signature">王莹410000190009</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二维码区域 - 右侧浮动 -->
+    <div class="qr-section">
+        <div class="qr-code">
+            <img src="./1610.png" alt="报告二维码" width="100" height="100" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+5Zu+54mH5pyq5Yqg6L29PC90ZXh0Pjwvc3ZnPg==';" loading="lazy">
+        </div>
+        <div class="qr-tip">
+            <span class="info-label-1">报告文号：</span>
+            <span class="info-value-1">ZD-S6428</span>
+        </div>
+    </div>
+</div>
+<div class="foot">
+    北京正得会计师事务所
+</div>
+
+</body></html>
